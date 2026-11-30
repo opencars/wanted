@@ -1,8 +1,6 @@
 module github.com/opencars/wanted
 
-go 1.23.0
-
-toolchain go1.23.2
+go 1.27.0
 
 require (
 	github.com/araddon/dateparse v0.0.0-20210429162001-6b43995a97de
