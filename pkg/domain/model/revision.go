@@ -1,6 +1,7 @@
 package model
 
 import (
+	"strconv"
 	"strings"
 	"time"
 
@@ -27,9 +28,14 @@ type RevisionStatMonth struct {
 
 func RevisionFromGov(revision *govdata.Revision) *Revision {
 	parts := strings.Split(revision.URL, "/")
+	id := parts[len(parts)-1]
+
+	if revision.Version > 0 {
+		id = strconv.Itoa(revision.Version)
+	}
 
 	return &Revision{
-		ID:          parts[len(parts)-1],
+		ID:          id,
 		URL:         revision.URL,
 		FileHashSum: revision.FileHashSum,
 		CreatedAt:   revision.ResourceCreated.Time,

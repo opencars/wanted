@@ -2,6 +2,7 @@ package main
 
 import (
 	"flag"
+	"time"
 
 	_ "github.com/lib/pq"
 	"github.com/opencars/govdata"
@@ -35,11 +36,6 @@ func main() {
 		logger.Fatalf("failed to connect to postgres: %s", err)
 	}
 
-	resource, err := govdata.ResourceShow(conf.Worker.ResourceID)
-	if err != nil {
-		logger.Fatalf("govdata: %s", err)
-	}
-
 	w := worker.New()
 	if err := w.Load(db); err != nil {
 		logger.Fatalf("failed to start worker: %s", err)
@@ -51,7 +47,8 @@ func main() {
 	}
 
 	logger.Infof("Last revision: %s", last.ID)
-	revisions := govdata.Subscribe(conf.Worker.ResourceID, last.CreatedAt)
+	// Stored revisions have second precision; the API now returns microseconds.
+	revisions := govdata.Subscribe(conf.Worker.ResourceID, last.CreatedAt.Add(time.Second))
 
 	// Listen for new revisions.
 	for revision := range revisions {
@@ -61,7 +58,7 @@ func main() {
 			"revision": record.ID,
 		}).Infof("Started processing revision")
 
-		body, err := govdata.ResourceRevision(resource.PackageID, conf.Worker.ResourceID, record.ID)
+		body, err := govdata.Download(record.URL)
 		if err != nil {
 			logger.WithFields(logger.Fields{
 				"revision": record.ID,
