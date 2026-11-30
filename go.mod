@@ -12,7 +12,7 @@ require (
 	github.com/gorilla/mux v1.8.0
 	github.com/jmoiron/sqlx v1.3.5
 	github.com/lib/pq v1.10.7
-	github.com/opencars/govdata v0.1.2
+	github.com/opencars/govdata v0.1.3
 	github.com/opencars/grpc v0.5.22
 	github.com/opencars/schema v0.0.13
 	github.com/opencars/seedwork v0.0.3
